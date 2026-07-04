@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음탐정단 - 탐정 수사 보고서</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1><span>🔍</span> 마음탐정단</h1>
+        <p>오늘의 탐정 활동 수사 결과 보고서!</p>
+    </header>
+
+    <main>
+        <div class="card result-container animate-pop">
+            <h2 class="intro-title">🎉 수사 완료 보고서</h2>
+            <p style="font-size: 1.1rem; color: var(--color-text-light);">
+                상황 속에 숨겨진 마음의 단서를 훌륭히 추적해 냈습니다!
+            </p>
+
+            <!-- 1. 점수 요약 -->
+            <div class="result-summary">
+                <div class="result-stat">
+                    <span class="result-stat-val" id="total-questions-val">10</span>
+                    <span class="result-stat-lbl">총 사건 수</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-val" id="correct-emotions-val">0</span>
+                    <span class="result-stat-lbl">감정 추리 성공</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-val" id="correct-expressions-val">0</span>
+                    <span class="result-stat-lbl">좋은 표현 해결</span>
+                </div>
+            </div>
+
+            <!-- 2. 추가 정보: 가장 많이 맞힌 감정 분류 -->
+            <div class="top-emotions-box" id="top-emotions-box" style="display: none;">
+                <h3><span>🏆</span> 오늘 가장 잘 이해한 감정 종류</h3>
+                <div class="top-emotions-list" id="top-emotions-list">
+                    <!-- JS로 잘 맞춘 감정 뱃지 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 3. 도감형 감정 카드 목록 -->
+            <div class="cards-collection-box">
+                <h3><span>🃏</span> 오늘 사건에서 획득한 감정 카드</h3>
+                <p style="font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 1rem;">
+                    카드를 누르면 감정의 자세한 설명과 몸이 알려주는 신호, 예쁜 표현법을 다시 볼 수 있어요.
+                </p>
+                <div class="cards-grid" id="cards-grid">
+                    <!-- JS로 배운 감정 도감 카드 삽입 -->
+                </div>
+            </div>
+
+            <!-- 4. 다시하기 버튼 -->
+            <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem;">
+                <a href="game.html" class="btn">🔄 다시 도전하기</a>
+                <a href="index.html" class="btn btn-secondary">🏠 첫 화면으로</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 감정 카드 세부 모달 -->
+    <div class="modal-overlay" id="emotion-modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <span class="modal-category" id="modal-category">감정 종류</span>
+                <h3 class="modal-title" id="modal-title">분노</h3>
+                <p class="modal-subtitle" id="modal-subtitle">Anger</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4 class="modal-section-title">💡 감정의 의미</h4>
+                    <p class="modal-section-body" id="modal-child-explanation">설명글</p>
+                </div>
+                <div class="modal-section">
+                    <h4 class="modal-section-title">💓 몸이 보내는 신호</h4>
+                    <p class="modal-section-body" id="modal-body-signal">얼굴이 붉어짐</p>
+                </div>
+                <div class="modal-section">
+                    <h4 class="modal-section-title">🏃‍♂️ 행동하고 싶은 마음</h4>
+                    <p class="modal-section-body" id="modal-action-urge">소리지르고 싶음</p>
+                </div>
+                <div class="modal-section">
+                    <h4 class="modal-section-title">✨ 예쁘게 말해볼까요?</h4>
+                    <p class="modal-section-body" id="modal-good-expression" style="font-weight: 700; color: var(--color-primary);">"~해서 속상해"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-notice">⚠️ 안내 사항</p>
+        <p>본 서비스는 의학적 진단이나 심리치료 목적의 도구가 아니며, 아동의 감정 어휘 이해와 조절을 돕는 교육용 연습 도구입니다.</p>
+        <p class="footer-credits">&copy; 2026 마음탐정단. All rights reserved.</p>
+    </footer>
+
+    <!-- Result logic script -->
+    <script src="static/js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음탐정단 - 단서 확인 중</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1><span>🔍</span> 마음탐정단</h1>
+        <p>상황 속 숨겨진 마음의 단서를 찾아보세요!</p>
+    </header>
+
+    <main>
+        <div class="card animate-pop">
+            <!-- Progress Tracker -->
+            <div class="game-progress">
+                <span id="current-question-num">문제 1 / 10</span>
+                <span id="current-score">맞힌 감정: 0 | 표현 연습: 0</span>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="game-progress-bar"></div>
+            </div>
+
+            <!-- 1단계: 상황 판독 -->
+            <div class="question-box">
+                <span class="question-label">1단계: 마음의 단서 파악하기</span>
+                <div class="situation-text" id="situation-text">
+                    상황을 읽어오는 중입니다...
+                </div>
+            </div>
+
+            <!-- 감정 선택지 -->
+            <div class="question-box">
+                <p style="margin-bottom: 0.8rem; font-weight: 700; color: var(--color-text-light);">
+                    💡 주인공이 느꼈을 가장 어울리는 감정 카드를 골라보세요.
+                </p>
+                <div class="choices-grid" id="emotion-choices-grid">
+                    <!-- JS로 선택 카드 4개 삽입 -->
+                </div>
+            </div>
+
+            <!-- 2단계: 피드백 & 감정 분석 (초기 숨김) -->
+            <div class="feedback-panel" id="feedback-panel" style="display: none;">
+                <div class="feedback-header" id="feedback-header">
+                    <!-- 정답/오답 아이콘 및 문구 -->
+                </div>
+
+                <!-- 인지평가에 근거한 설명 -->
+                <div class="explanation-section">
+                    <div class="info-row">
+                        <strong>감정 설명:</strong>
+                        <span id="emotion-explanation">설명 로딩 중...</span>
+                    </div>
+                    <div class="info-row">
+                        <strong>몸의 신호:</strong>
+                        <span id="emotion-signal">로딩 중...</span>
+                    </div>
+                    <div class="info-row">
+                        <strong>행동 욕구:</strong>
+                        <span id="emotion-urge">로딩 중...</span>
+                    </div>
+                    <div class="info-row" id="why-row">
+                        <strong>왜 생겼을까요?:</strong>
+                        <span id="emotion-why">이유 로딩 중...</span>
+                    </div>
+                </div>
+
+                <!-- 감정지도 시각화 -->
+                <div class="map-title">
+                    <span>🧭</span> 감정 나침반 (기분과 에너지 지도)
+                </div>
+                <div class="emotion-map-container">
+                    <p style="font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 1rem; text-align: center;">
+                        가로축은 <strong>기분(Valence)</strong>, 세로축은 <strong>에너지(Arousal)</strong>를 나타내요.<br>
+                        이 감정은 지도에서 어디에 위치할까요?
+                    </p>
+                    <div class="emotion-map">
+                        <!-- X & Y Axes -->
+                        <div class="map-axis-x"></div>
+                        <div class="map-axis-y"></div>
+                        
+                        <!-- Axis Labels -->
+                        <span class="axis-label label-top">⚡ 에너지 높음</span>
+                        <span class="axis-label label-bottom">💤 에너지 낮음</span>
+                        <span class="axis-label label-left">😢 불쾌</span>
+                        <span class="axis-label label-right">😊 Pleasant</span>
+
+                        <!-- Quadrant Description Labels -->
+                        <span class="map-quadrant-label label-tr">기쁘고<br>활기찬 기분</span>
+                        <span class="map-quadrant-label label-tl">화나고<br>긴장된 기분</span>
+                        <span class="map-quadrant-label label-bl">슬프고<br>힘없는 기분</span>
+                        <span class="map-quadrant-label label-br">편안하고<br>차분한 기분</span>
+
+                        <!-- Target Emotion Pointer -->
+                        <div class="emotion-pointer" id="emotion-pointer" style="left: 50%; top: 50%;">
+                            <span class="emotion-pointer-label" id="pointer-label">감정</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3단계: 올바른 표현 연습 -->
+                <div class="expression-practice" id="expression-practice-section">
+                    <div class="expression-title">
+                        <span>💬</span> 2단계: 예쁘게 마음 말해보기
+                    </div>
+                    <p class="expression-desc">
+                        이 감정을 다른 사람에게 상처 주지 않고 나를 지키며 예쁘게 말하려면 어떻게 하는 것이 좋을까요?
+                    </p>
+                    <div class="expression-choice-list" id="expression-choice-list">
+                        <!-- JS로 표현식 선택지 3개 삽입 -->
+                    </div>
+                    <div class="expression-feedback" id="expression-feedback-text" style="display: none;">
+                        <!-- 맞힘 여부 피드백 -->
+                    </div>
+                </div>
+
+                <!-- 다음 액션 버튼 -->
+                <div class="action-bar">
+                    <button class="btn" id="next-question-btn" style="display: none;" disabled>
+                        다음 문제로 넘어가기 ➡️
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-notice">⚠️ 안내 사항</p>
+        <p>본 서비스는 의학적 진단이나 심리치료 목적의 도구가 아니며, 아동의 감정 어휘 이해와 조절을 돕는 교육용 연습 도구입니다.</p>
+        <p class="footer-credits">&copy; 2026 마음탐정단. All rights reserved.</p>
+    </footer>
+
+    <!-- Game Logic Scripts -->
+    <script src="static/js/game.js"></script>
+</body>
+</html>
